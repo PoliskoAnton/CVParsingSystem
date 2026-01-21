@@ -1,3 +1,6 @@
 fastapi
 uvicorn
 python-multipart
+sqlalchemy
+aiosqlite
+databases     # асинхронная работа с базой

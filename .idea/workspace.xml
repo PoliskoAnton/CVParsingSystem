@@ -4,16 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ff0ca77a-16f4-4222-b19a-3b3c398cba58" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/routers/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/routers/cv.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/schemas/CVUploadResponse.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/services/cv_service.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/requirements.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/CVParsingSystem.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/CVParsingSystem.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/__init__.py" afterDir="false" />
+    <list default="true" id="ff0ca77a-16f4-4222-b19a-3b3c398cba58" name="Changes" comment="Created draft of APIGateway, created CVUpload service, Model of CV">
+      <change afterPath="$PROJECT_DIR$/api-gateway/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/app/database/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/app/database/database.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/app/models/cv_model.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/app/schemas/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/app/services/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/routers/cv.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/routers/cv.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/services/cv_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/services/cv_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/storage/uploads/4a28e3a0-a5b9-41f6-8554-e37e535c4c21.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,6 +70,7 @@
       <recent name="$PROJECT_DIR$/api-gateway/app/schemas" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/api-gateway/app/database" />
       <recent name="$PROJECT_DIR$/api-gateway/app" />
     </key>
   </component>
@@ -85,6 +89,19 @@
       <option name="presentableId" value="Default" />
       <updated>1768939624572</updated>
     </task>
+    <task id="LOCAL-00001" summary="Created draft of APIGateway, created CVUpload service, Model of CV">
+      <option name="closed" value="true" />
+      <created>1769002601919</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1769002601919</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Created draft of APIGateway, created CVUpload service, Model of CV" />
+    <option name="LAST_COMMIT_MESSAGE" value="Created draft of APIGateway, created CVUpload service, Model of CV" />
   </component>
 </project>
