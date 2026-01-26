@@ -4,3 +4,4 @@ class CVUploadResponse(BaseModel):
     status: str
     filename: str
     path: str
+    size: float

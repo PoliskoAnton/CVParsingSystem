@@ -19,7 +19,8 @@ async def save_cv(file: UploadFile):
     query = cv_table.insert().values(
         filename=file.filename,
         filepath=file_path,
-        status=CVStatus.UPLOADED
+        status=CVStatus.UPLOADED,
+        file_size=file.size
     )
     record_id = await database.execute(query)
 

@@ -1,5 +1,5 @@
 # app/models/cv_model.py
-from sqlalchemy import Table, Column, Integer, String, DateTime, Enum, func
+from sqlalchemy import Table, Column, Integer, String, DateTime, Enum, func, Float
 import enum
 from app.database.database import metadata  # используем единый metadata
 
@@ -19,4 +19,5 @@ cv_table = Table(
     Column("filepath", String, nullable=False),
     Column("status", Enum(CVStatus), default=CVStatus.UPLOADED, nullable=False),
     Column("uploaded_at", DateTime, server_default=func.current_timestamp(), nullable=False),
+    Column("file_size", Float, nullable=False)
 )
