@@ -1,10 +1,7 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from app.routers import cv
-from app.database.database import database, metadata, engine
-
-# Создаём таблицы перед запуском сервера
-metadata.create_all(engine)
+from app.database.database import database
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

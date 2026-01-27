@@ -1,0 +1,4 @@
+redis
+pymupdf
+python-docx
+pydantic-settings

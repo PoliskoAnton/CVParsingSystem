@@ -4,14 +4,29 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ff0ca77a-16f4-4222-b19a-3b3c398cba58" name="Changes" comment="Created database and service to save metadata in database">
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config.py" afterDir="false" />
+    <list default="true" id="ff0ca77a-16f4-4222-b19a-3b3c398cba58" name="Changes" comment="some changes with conecting database">
+      <change afterPath="$PROJECT_DIR$/api-gateway/app/redis_client.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/embedding-service/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/embedding-service/app/chroma_client.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/embedding-service/app/config.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/embedding-service/app/embedder.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/embedding-service/app/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/embedding-service/requrements.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/text-extraction-service/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/text-extraction-service/app/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/text-extraction-service/app/config.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/text-extraction-service/app/extractors/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/text-extraction-service/app/extractors/docx_extractor.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/text-extraction-service/app/extractors/pdf_extractor.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/text-extraction-service/app/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/text-extraction-service/requirements.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/app/database/database.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/database/database.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/.env" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api-gateway/app/models/cv_model.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/models/cv_model.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/app/schemas/CVUploadResponse.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/schemas/CVUploadResponse.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/api-gateway/app/services/cv_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/services/cv_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,9 +88,39 @@
       <recent name="$PROJECT_DIR$/api-gateway/app/schemas" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/api-gateway/app/database" />
+      <recent name="$PROJECT_DIR$/embedding-service/app" />
       <recent name="$PROJECT_DIR$/api-gateway/app" />
+      <recent name="$PROJECT_DIR$/api-gateway/app/database" />
     </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="CVParsingSystem" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/text-extraction-service/app" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/text-extraction-service/app/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.main" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -108,12 +153,21 @@
       <option name="project" value="LOCAL" />
       <updated>1769007621117</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="some changes with conecting database">
+      <option name="closed" value="true" />
+      <created>1769468093517</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1769468093517</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Created draft of APIGateway, created CVUpload service, Model of CV" />
     <MESSAGE value="Created database and service to save metadata in database" />
-    <option name="LAST_COMMIT_MESSAGE" value="Created database and service to save metadata in database" />
+    <MESSAGE value="some changes with conecting database" />
+    <option name="LAST_COMMIT_MESSAGE" value="some changes with conecting database" />
   </component>
 </project>
