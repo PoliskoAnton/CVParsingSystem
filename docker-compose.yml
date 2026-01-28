@@ -1,0 +1,104 @@
+version: '3.8'
+
+services:
+  # Infrastructure
+  postgres:
+    image: postgres:15-alpine
+    container_name: cv_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-cv_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cv_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: cv_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cv_network
+
+  # Application Services
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: cv_api_gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-cvdb}
+      - REDIS_URL=redis://redis:6379
+      - CHROMA_PATH=/app/chroma_data
+    volumes:
+      - cv_storage:/app/app/storage
+      - chroma_data:/app/chroma_data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - cv_network
+    restart: unless-stopped
+
+  text-extraction:
+    build:
+      context: ./text-extraction-service
+      dockerfile: Dockerfile
+    container_name: cv_text_extraction
+    environment:
+      - REDIS_URL=redis://redis:6379
+    volumes:
+      - cv_storage:/app/app/storage:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - cv_network
+    restart: unless-stopped
+
+  embedding:
+    build:
+      context: ./embedding-service
+      dockerfile: Dockerfile
+    container_name: cv_embedding
+    environment:
+      - REDIS_URL=redis://redis:6379
+    volumes:
+      - chroma_data:/app/chroma_data
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - cv_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  cv_storage:
+  chroma_data:
+
+networks:
+  cv_network:
+    driver: bridge
