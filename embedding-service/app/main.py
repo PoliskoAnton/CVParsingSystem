@@ -3,22 +3,27 @@ import json
 import redis.asyncio as redis
 from config import settings
 from embedder import get_embedding
-from chroma_client import store_embedding
+from chunker import chunk_cv_by_sections
+from chroma_client import store_cv_chunks
 
 
 async def process_extracted_cv(data: dict):
     cv_id = data["cv_id"]
     text = data["text"]
 
-    print(f"Generating embedding for CV {cv_id}...")
+    print(f"Processing CV {cv_id}...")
 
-    # Generate embedding
-    embedding = get_embedding(text)
+    # Chunk the CV by sections
+    chunks = chunk_cv_by_sections(text)
+    print(f"  Split into {len(chunks)} chunks: {[c['section'] for c in chunks]}")
 
-    # Store in ChromaDB
-    store_embedding(cv_id, text, embedding)
+    # Generate embeddings for each chunk
+    embeddings = [get_embedding(chunk['text']) for chunk in chunks]
 
-    print(f"Stored embedding for CV {cv_id} ({len(embedding)} dimensions)")
+    # Store all chunks
+    store_cv_chunks(cv_id, chunks, embeddings)
+
+    print(f"  Stored {len(chunks)} embeddings for CV {cv_id}")
 
 
 async def main():

@@ -4,4 +4,5 @@ python-multipart
 sqlalchemy
 aiosqlite
 databases
-redis
+sentence-transformers
+chromadb

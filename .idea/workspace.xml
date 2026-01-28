@@ -4,9 +4,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ff0ca77a-16f4-4222-b19a-3b3c398cba58" name="Changes" comment="metadata service and start of embedding service">
+    <list default="true" id="ff0ca77a-16f4-4222-b19a-3b3c398cba58" name="Changes" comment="embeddings">
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/app/routers/search.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/embedding-service/app/chunker.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/embedding-service/app/debug_search.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/routers/cv.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/routers/cv.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/storage/162ef135-4f42-4426-a016-c0cb579ff60c.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/storage/uploads/128b5b4e-387c-4cec-96f6-f6d85a65d128.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/storage/uploads/6d9fe10c-78ef-4050-81b5-c86ec1217b39.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/storage/uploads/9b065e3b-3606-496a-b525-9192fcc572d3.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/storage/uploads/d7ccda99-c817-4b49-96fd-393bf2ec1224.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/storage/uploads/e52a9a88-52a5-4c01-b272-861085a99063.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/requirements.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/embedding-service/app/chroma_client.py" beforeDir="false" afterPath="$PROJECT_DIR$/embedding-service/app/chroma_client.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/embedding-service/app/embedder.py" beforeDir="false" afterPath="$PROJECT_DIR$/embedding-service/app/embedder.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/embedding-service/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/embedding-service/app/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -52,8 +65,10 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Python.database.executor": "Run",
+    "Python.debug_search.executor": "Run",
     "Python.main.executor": "Run",
     "Python.router_cv.executor": "Run",
+    "Python.test_serch.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "database",
@@ -150,7 +165,15 @@
       <option name="project" value="LOCAL" />
       <updated>1769472851580</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="embeddings">
+      <option name="closed" value="true" />
+      <created>1769473274809</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1769473274809</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -158,6 +181,7 @@
     <MESSAGE value="Created database and service to save metadata in database" />
     <MESSAGE value="some changes with conecting database" />
     <MESSAGE value="metadata service and start of embedding service" />
-    <option name="LAST_COMMIT_MESSAGE" value="metadata service and start of embedding service" />
+    <MESSAGE value="embeddings" />
+    <option name="LAST_COMMIT_MESSAGE" value="embeddings" />
   </component>
 </project>

@@ -1,19 +1,38 @@
 import chromadb
 from pathlib import Path
 
-# Store ChromaDB data in the embedding-service directory
 CHROMA_PATH = Path(__file__).parent.parent / "chroma_data"
 
 client = chromadb.PersistentClient(path=str(CHROMA_PATH))
 collection = client.get_or_create_collection(name="cv_embeddings")
 
-def store_embedding(cv_id: int, text: str, embedding: list):
-    collection.add(
-        ids=[str(cv_id)],
+
+def store_embedding(cv_id: int, text: str, embedding: list, section: str = "FULL_CV"):
+    """Store a single chunk embedding with section metadata."""
+    chunk_id = f"{cv_id}_{section}"
+
+    # Upsert to handle duplicates
+    collection.upsert(
+        ids=[chunk_id],
         embeddings=[embedding],
         documents=[text],
-        metadatas=[{"cv_id": cv_id}]
+        metadatas=[{"cv_id": cv_id, "section": section}]
     )
+
+
+def store_cv_chunks(cv_id: int, chunks: list[dict], embeddings: list[list]):
+    """Store multiple chunk embeddings for a CV."""
+    ids = [f"{cv_id}_{chunk['section']}" for chunk in chunks]
+    texts = [chunk['text'] for chunk in chunks]
+    metadatas = [{"cv_id": cv_id, "section": chunk['section']} for chunk in chunks]
+
+    collection.upsert(
+        ids=ids,
+        embeddings=embeddings,
+        documents=texts,
+        metadatas=metadatas
+    )
+
 
 def search_similar(query_embedding: list, n_results: int = 5):
     results = collection.query(
