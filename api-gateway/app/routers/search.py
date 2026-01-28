@@ -1,3 +1,4 @@
+import os
 from fastapi import APIRouter
 from pydantic import BaseModel
 import chromadb
@@ -8,8 +9,10 @@ router = APIRouter()
 
 # Load model and ChromaDB
 model = SentenceTransformer('all-MiniLM-L6-v2')
-CHROMA_PATH = Path(__file__).parent.parent.parent.parent / "embedding-service" / "chroma_data"
-client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+
+# Use environment variable for Docker, fallback to relative path for local dev
+CHROMA_PATH = os.getenv("CHROMA_PATH", str(Path(__file__).parent.parent.parent.parent / "embedding-service" / "chroma_data"))
+client = chromadb.PersistentClient(path=CHROMA_PATH)
 collection = client.get_or_create_collection(name="cv_embeddings")
 
 
@@ -31,9 +34,15 @@ async def search_cvs(request: SearchRequest):
 
     # Format results
     matches = []
-    for i, cv_id in enumerate(results['ids'][0]):
+    for i, doc_id in enumerate(results['ids'][0]):
+        # Use metadata for cv_id (more reliable than parsing ID string)
+        metadata = results['metadatas'][0][i] if results.get('metadatas') else {}
+        cv_id = metadata.get('cv_id') or int(doc_id.split('_')[0])
+        section = metadata.get('section', 'unknown')
         matches.append({
             "cv_id": int(cv_id),
+            "section": section,
+            "chunk_id": doc_id,
             "distance": results['distances'][0][i],
             "text_preview": results['documents'][0][i][:200] + "..."
         })

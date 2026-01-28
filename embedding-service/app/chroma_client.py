@@ -22,9 +22,10 @@ def store_embedding(cv_id: int, text: str, embedding: list, section: str = "FULL
 
 def store_cv_chunks(cv_id: int, chunks: list[dict], embeddings: list[list]):
     """Store multiple chunk embeddings for a CV."""
-    ids = [f"{cv_id}_{chunk['section']}" for chunk in chunks]
+    # Add index to ensure unique IDs when there are duplicate sections
+    ids = [f"{cv_id}_{i}_{chunk['section']}" for i, chunk in enumerate(chunks)]
     texts = [chunk['text'] for chunk in chunks]
-    metadatas = [{"cv_id": cv_id, "section": chunk['section']} for chunk in chunks]
+    metadatas = [{"cv_id": cv_id, "section": chunk['section'], "chunk_index": i} for i, chunk in enumerate(chunks)]
 
     collection.upsert(
         ids=ids,
