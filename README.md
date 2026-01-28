@@ -89,8 +89,11 @@ CVParsingSystem/
 │   │   ├── chunker.py              # Section-based chunking
 │   │   ├── embedder.py             # Sentence-Transformers
 │   │   └── chroma_client.py        # ChromaDB operations
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── .env.example
 │
+├── docker-compose.yml              # Infrastructure setup
+├── .gitignore
 └── README.md
 ```
 
@@ -138,6 +141,30 @@ cd api-gateway && pip install -r requirements.txt
 cd ../text-extraction-service && pip install -r requirements.txt
 cd ../embedding-service && pip install -r requirements.txt
 ```
+
+## Environment Setup
+
+Copy example environment files and configure:
+
+```bash
+# API Gateway
+cp api-gateway/.env.example api-gateway/app/.env
+
+# Text Extraction Service
+cp text-extraction-service/.env.example text-extraction-service/.env
+
+# Embedding Service
+cp embedding-service/.env.example embedding-service/.env
+```
+
+### Required Environment Variables
+
+| Service | Variable | Description |
+|---------|----------|-------------|
+| API Gateway | `DATABASE_URL` | PostgreSQL connection string |
+| API Gateway | `REDIS_URL` | Redis connection URL |
+| Text Extraction | `REDIS_URL` | Redis connection URL |
+| Embedding | `REDIS_URL` | Redis connection URL |
 
 ## Database Setup
 
@@ -190,6 +217,15 @@ curl -X POST -F "file=@resume.pdf" http://localhost:8000/cv/upload
 ```bash
 curl http://localhost:8000/cv/1/status
 ```
+
+### CV Processing Statuses
+
+| Status | Description |
+|--------|-------------|
+| `UPLOADED` | File saved, waiting for processing |
+| `PROCESSING` | Text extraction in progress |
+| `PROCESSED` | Fully processed, embeddings stored |
+| `ERROR` | Processing failed |
 
 ### Search CVs
 ```bash
@@ -259,3 +295,35 @@ CVs are split into meaningful sections based on common headers:
 - **English-Optimized**: May perform worse on non-English CVs
 - **Context Length**: Max 256 tokens per chunk
 - **Quality**: Not as accurate as larger commercial models
+
+---
+
+## Docker Setup (Optional)
+
+Start all infrastructure with Docker Compose:
+
+```bash
+docker-compose up -d
+```
+
+This starts:
+- PostgreSQL on port 5432
+- Redis on port 6379
+
+Then start the services manually or use process manager.
+
+---
+
+## Event Flow (Redis Pub/Sub)
+
+```
+cv:uploaded   → Text Extraction Service listens
+cv:extracted  → Embedding Service listens
+cv:status     → API Gateway listens (updates DB)
+```
+
+---
+
+## License
+
+MIT

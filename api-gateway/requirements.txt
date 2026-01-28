@@ -1,8 +1,10 @@
 fastapi
-uvicorn
+uvicorn[standard]
 python-multipart
 sqlalchemy
-aiosqlite
-databases
+asyncpg
+databases[postgresql]
+redis
+pydantic-settings
 sentence-transformers
 chromadb
