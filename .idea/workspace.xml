@@ -4,12 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ff0ca77a-16f4-4222-b19a-3b3c398cba58" name="Changes" comment="fix of bug with status of etraction and embedding. Also minor changes in documentation">
+    <list default="true" id="ff0ca77a-16f4-4222-b19a-3b3c398cba58" name="Changes" comment="minor bug fix of naming chanks with text">
+      <change afterPath="$PROJECT_DIR$/api-gateway/tests/IntegrationTests/test_cv_upload.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/tests/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/tests/conftest.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/app/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api-gateway/app/routers/search.py" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/routers/search.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/embedding-service/chroma_data/chroma.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/embedding-service/chroma_data/chroma.sqlite3" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/text-extraction-service/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/text-extraction-service/app/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,20 +51,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Python.database.executor&quot;: &quot;Run&quot;,
-    &quot;Python.debug_search.executor&quot;: &quot;Run&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.router_cv.executor&quot;: &quot;Run&quot;,
-    &quot;Python.test_serch.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/antonwin/PycharmProjects/CVParsingSystem/api-gateway&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;settings.sync&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python tests.Python tests for test_cv_upload.test_cv_upload_pdf.executor": "Run",
+    "Python.database.executor": "Run",
+    "Python.debug_search.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.router_cv.executor": "Run",
+    "Python.test_serch.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "/Users/antonwin/PycharmProjects/CVParsingSystem/api-gateway",
+    "settings.editor.selected.configurable": "editor.preferences.completion"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/api-gateway" />
@@ -78,7 +79,7 @@
       <recent name="$PROJECT_DIR$/api-gateway/app/database" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Python tests.Python tests for test_cv_upload.test_cv_upload_pdf">
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="CVParsingSystem" />
       <option name="ENV_FILES" value="" />
@@ -101,8 +102,24 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
+    <configuration name="Python tests for test_cv_upload.test_cv_upload_pdf" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+      <module name="CVParsingSystem" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/api-gateway/tests/IntegrationTests" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;test_cv_upload.test_cv_upload_pdf&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python tests.Python tests for test_cv_upload.test_cv_upload_pdf" />
         <item itemvalue="Python.main" />
       </list>
     </recent_temporary>
@@ -170,7 +187,23 @@
       <option name="project" value="LOCAL" />
       <updated>1769613229308</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="minor bug fix of naming chanks with text">
+      <option name="closed" value="true" />
+      <created>1769625721557</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1769625721557</updated>
+    </task>
+    <task id="LOCAL-00008" summary="minor bug fix of naming chanks with text">
+      <option name="closed" value="true" />
+      <created>1769626043890</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1769626043891</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -191,6 +224,7 @@
     <MESSAGE value="metadata service and start of embedding service" />
     <MESSAGE value="embeddings" />
     <MESSAGE value="fix of bug with status of etraction and embedding. Also minor changes in documentation" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix of bug with status of etraction and embedding. Also minor changes in documentation" />
+    <MESSAGE value="minor bug fix of naming chanks with text" />
+    <option name="LAST_COMMIT_MESSAGE" value="minor bug fix of naming chanks with text" />
   </component>
 </project>
